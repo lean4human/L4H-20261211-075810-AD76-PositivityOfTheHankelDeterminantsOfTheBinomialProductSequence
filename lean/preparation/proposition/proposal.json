@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "With $c_r=\\binom{2r}{r}\\binom{3r}{r}$, $D_k=\\det(c_{i+j})_{0\\le i,j<k}$ and $E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$ (empty determinant $=1$), $D_k>0$ and $E_k>0$ for all $k\\ge0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source §1: c_r = binom(2r, r) * binom(3r, r).\ndef sunC (r : ℕ) : ℤ := ((Nat.choose (2 * r) r * Nat.choose (3 * r) r : ℕ) : ℤ)\n\n-- Source §2: D_k = det(c_{i+j})_{0 ≤ i,j < k} (empty determinant = 1).\ndef sunD (k : ℕ) : ℤ := (Matrix.of fun i j : Fin k => sunC (i.val + j.val)).det\n\n-- Source §2: E_k = det(c_{i+j+1})_{0 ≤ i,j < k}.\ndef sunE (k : ℕ) : ℤ := (Matrix.of fun i j : Fin k => sunC (i.val + j.val + 1)).det\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < sunD k ∧ 0 < sunE k\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c34fb17be53f4cad7d91d4347931acd8edb0e221",
+  "reading": {
+    "en": {
+      "contribution": "Penson–Solomon write each term of this sequence as the corresponding moment of 27 times a product of two beta variables, indexed by one third and two thirds, so the sequence is the moment sequence of a positive measure. Since this measure charges every subinterval of the open interval from 0 to 27, the Hankel forms of the sequence and of its sequence shifted by one place are positive definite.",
+      "credit": "Proved by Ma and Zhang, using the moment representation of this sequence due to Penson and Solomon (their Example 9).",
+      "motivation": "Positivity fixes the sign in Sun's conjecture. It also says that the sequence whose term of each index is the central binomial coefficient of that index times the binomial coefficient that chooses the index out of three times the index is a Stieltjes moment sequence with positive definite Hankel matrices.",
+      "statement": "With $c_r=\\binom{2r}{r}\\binom{3r}{r}$, $D_k=\\det(c_{i+j})_{0\\le i,j<k}$ and $E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$ (empty determinant $=1$), $D_k>0$ and $E_k>0$ for all $k\\ge0$.",
+      "title": "Positivity of the Hankel determinants of the binomial-product sequence"
+    },
+    "zh": {
+      "contribution": "Penson–Solomon 把该序列的每一项写成 27 乘以两个 beta 变量（分别以三分之一和三分之二为指标）之积的相应阶矩，所以该序列是某正测度的矩序列。该测度在从 0 到 27 的开区间的每个子区间上都有正质量，因此该序列及其平移一位后的序列的 Hankel 型都正定。",
+      "credit": "由 Ma 和 Zhang 证明，使用了 Penson 和 Solomon 给出的该序列的矩表示（其例 9）。",
+      "motivation": "正性确定了 Sun 猜想中的符号，也表明以中心二项式系数与从三倍指标个元素中取指标个元素的二项式系数之积为通项的序列是 Stieltjes 矩序列，其 Hankel 矩阵正定。",
+      "statement": "设 $c_r=\\binom{2r}{r}\\binom{3r}{r}$，$D_k=\\det(c_{i+j})_{0\\le i,j<k}$，$E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$（空行列式取 $1$）。则对所有 $k\\ge0$，$D_k>0$ 且 $E_k>0$。",
+      "title": "二项式系数乘积序列的 Hankel 行列式的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-075810-AD76-PositivityOfTheHankelDeterminantsOfTheBinomialProductSequence",
+  "review_scope": {
+    "boundary_cases": "$k=0$: both equal $1$ (empty determinant), included.",
+    "correspondence": {
+      "conclusion": "$D_k>0$ and $E_k>0$.",
+      "correspondence": "The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "definitions": "$c_r=\\binom{2r}r\\binom{3r}r$; $D_k=\\det(c_{i+j})_{0\\le i,j<k}$, $E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$, empty determinant $1$.",
+      "hypotheses": "None.",
+      "reviewer": "site-review-Gijrb0CYQvrTD0RyIqbTbCZHl0FHEDrshzlTFgRlgpo",
+      "scope": "Original curated target direct-499e18d3dd5f559354dddeb6 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "With $c_r=\\binom{2r}{r}\\binom{3r}{r}$, $D_k=\\det(c_{i+j})_{0\\le i,j<k}$ and $E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$ (empty determinant $=1$), $D_k>0$ and $E_k>0$ for all $k\\ge0$."
+    },
+    "dependencies": "Moment representation $c_r=\\mathbb E(X^r)$, $X=27U_{1/3}U_{2/3}$ with beta variables (Penson--Solomon Example 9); positive mass on every subinterval of $(0,27)$.",
+    "domains": "$k\\in\\mathbb N$.",
+    "nonvacuity": "Unconditional; $D_2=c_0c_2-c_1^2=90-36=54>0$.",
+    "preparer": "site-publication-c34fb17be53f4cad7d91d4347931acd8edb0e221",
+    "reviewer": "site-review-Gijrb0CYQvrTD0RyIqbTbCZHl0FHEDrshzlTFgRlgpo",
+    "source_sha256": "c08ad2ba4d7e68e402a4127f11a696eaa2160c8d67e55e926f2317e2d6e53275",
+    "target_digest": "5b1e29da8abbc6233ea99d9c3c70cac9f0789763e21047d7b974d5d85d3c4e9a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 106–107, 225",
+    "path": "README.md",
+    "prior_credit": "Proved by Ma and Zhang, using the moment representation of this sequence due to Penson and Solomon (their Example 9).",
+    "revision": "c34fb17be53f4cad7d91d4347931acd8edb0e221",
+    "sha256": "c08ad2ba4d7e68e402a4127f11a696eaa2160c8d67e55e926f2317e2d6e53275"
+  },
+  "source_digest": "c08ad2ba4d7e68e402a4127f11a696eaa2160c8d67e55e926f2317e2d6e53275",
+  "sources": {
+    "README.md": {
+      "sha256": "c08ad2ba4d7e68e402a4127f11a696eaa2160c8d67e55e926f2317e2d6e53275"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source §1: c_r = binom(2r, r) * binom(3r, r).\ndef sunC (r : ℕ) : ℤ := ((Nat.choose (2 * r) r * Nat.choose (3 * r) r : ℕ) : ℤ)\n\n-- Source §2: D_k = det(c_{i+j})_{0 ≤ i,j < k} (empty determinant = 1).\ndef sunD (k : ℕ) : ℤ := (Matrix.of fun i j : Fin k => sunC (i.val + j.val)).det\n\n-- Source §2: E_k = det(c_{i+j+1})_{0 ≤ i,j < k}.\ndef sunE (k : ℕ) : ℤ := (Matrix.of fun i j : Fin k => sunC (i.val + j.val + 1)).det\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < sunD k ∧ 0 < sunE k\n",
+    "state": "preparing",
+    "target_digest": "5b1e29da8abbc6233ea99d9c3c70cac9f0789763e21047d7b974d5d85d3c4e9a"
+  },
+  "target_id": "proposition"
+}

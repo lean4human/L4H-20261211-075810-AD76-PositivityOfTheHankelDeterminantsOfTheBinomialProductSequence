@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "$k=0$: both equal $1$ (empty determinant), included.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "clause": "curated-target",
+      "conclusion": "$D_k>0$ and $E_k>0$.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "definitions": "$c_r=\\binom{2r}r\\binom{3r}r$; $D_k=\\det(c_{i+j})_{0\\le i,j<k}$, $E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$, empty determinant $1$.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "dependencies": "Moment representation $c_r=\\mathbb E(X^r)$, $X=27U_{1/3}U_{2/3}$ with beta variables (Penson--Solomon Example 9); positive mass on every subinterval of $(0,27)$.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "hypotheses": "None.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "nonvacuity": "Unconditional; $D_2=c_0c_2-c_1^2=90-36=54>0$.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "quantifiers": "For all $k\\ge0$.\n\nRetained upstream correspondence argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1').",
+      "scope_and_credit": "Original curated target direct-499e18d3dd5f559354dddeb6 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. Proved by Ma and Zhang, using the moment representation of $c_r$ due to Penson and Solomon (their Example 9).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e9f676d815e79dfdab5944084e590f6828db01d284de87faa2b74524cf6422d",
+  "repository": "lean4human/L4H-20261211-075810-AD76-PositivityOfTheHankelDeterminantsOfTheBinomialProductSequence",
+  "reviewer_operation": "site-review-Gijrb0CYQvrTD0RyIqbTbCZHl0FHEDrshzlTFgRlgpo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog 06f7bc7ff7892fa3ef8573c3224944aaa9936ba6 prepared-batch/sun-a006077-hankel-determinants.json, original source dd24be4fada450288f7ec9c8c4bbfbae2ca6630f at quote_1: bytes 5005..5080 sha256 90b277a51d9817e793eddb75f39ce6efbb4ef5e11acab859a7c1b5f80e263b7a; quote_2: bytes 9741..9779 sha256 fc920b43ead4214a3ba202408220333958f757146dfc84806622a5a4c4d791fb, Target 5b1e29da8abbc6233ea99d9c3c70cac9f0789763e21047d7b974d5d85d3c4e9a. Upstream audit 49f063011686bf8eb865a00a5b5f47977f97868ab9cab21d48afe466459b8e83. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: The definitions of D_k and E_k are literal, and the statement `∀ k, 0 < sunD k ∧ 0 < sunE k` is exactly Lemma 4 for all k>=0. At k=0 both determinants are 1 by the Fin 0 convention, as in the source ('the empty determinants equal 1'). The reading notes state the published plain-language wording of the curated motivation, contribution and credit; statements, Target and audit are unchanged.",
+  "source_digest": "c08ad2ba4d7e68e402a4127f11a696eaa2160c8d67e55e926f2317e2d6e53275",
+  "target_id": "proposition"
+}

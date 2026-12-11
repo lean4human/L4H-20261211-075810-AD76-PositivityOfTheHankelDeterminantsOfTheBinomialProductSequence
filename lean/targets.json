@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075810-AD76-PositivityOfTheHankelDeterminantsOfTheBinomialProductSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "With $c_r=\\binom{2r}{r}\\binom{3r}{r}$, $D_k=\\det(c_{i+j})_{0\\le i,j<k}$ and $E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$ (empty determinant $=1$), $D_k>0$ and $E_k>0$ for all $k\\ge0$.",
+          "title": "Positivity of the Hankel determinants of the binomial-product sequence",
+          "value": "Positivity fixes the sign in Sun's conjecture. It also says that the sequence whose term of each index is the central binomial coefficient of that index times the binomial coefficient that chooses the index out of three times the index is a Stieltjes moment sequence with positive definite Hankel matrices.\n\nPenson–Solomon write each term of this sequence as the corresponding moment of 27 times a product of two beta variables, indexed by one third and two thirds, so the sequence is the moment sequence of a positive measure. Since this measure charges every subinterval of the open interval from 0 to 27, the Hankel forms of the sequence and of its sequence shifted by one place are positive definite."
+        },
+        "zh": {
+          "statement": "设 $c_r=\\binom{2r}{r}\\binom{3r}{r}$，$D_k=\\det(c_{i+j})_{0\\le i,j<k}$，$E_k=\\det(c_{i+j+1})_{0\\le i,j<k}$（空行列式取 $1$）。则对所有 $k\\ge0$，$D_k>0$ 且 $E_k>0$。",
+          "title": "二项式系数乘积序列的 Hankel 行列式的正性",
+          "value": "正性确定了 Sun 猜想中的符号，也表明以中心二项式系数与从三倍指标个元素中取指标个元素的二项式系数之积为通项的序列是 Stieltjes 矩序列，其 Hankel 矩阵正定。\n\nPenson–Solomon 把该序列的每一项写成 27 乘以两个 beta 变量（分别以三分之一和三分之二为指标）之积的相应阶矩，所以该序列是某正测度的矩序列。该测度在从 0 到 27 的开区间的每个子区间上都有正质量，因此该序列及其平移一位后的序列的 Hankel 型都正定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 106–107, 225",
+        "path": "README.md",
+        "prior_credit": "Proved by Ma and Zhang, using the moment representation of this sequence due to Penson and Solomon (their Example 9).",
+        "revision": "c34fb17be53f4cad7d91d4347931acd8edb0e221",
+        "sha256": "c08ad2ba4d7e68e402a4127f11a696eaa2160c8d67e55e926f2317e2d6e53275"
+      },
+      "state": "preparing",
+      "target_digest": "5b1e29da8abbc6233ea99d9c3c70cac9f0789763e21047d7b974d5d85d3c4e9a"
+    }
+  }
 }
